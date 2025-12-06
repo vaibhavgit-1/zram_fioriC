@@ -12,7 +12,9 @@ ENDCLASS.
 
 
 
-CLASS zcl_ram_data_generator IMPLEMENTATION.
+CLASS ZCL_RAM_DATA_GENERATOR IMPLEMENTATION.
+
+
 METHOD if_oo_adt_classrun~main.
 
     " delete existing entries in the database table
@@ -49,5 +51,4 @@ METHOD if_oo_adt_classrun~main.
 
 
   ENDMETHOD.
-
 ENDCLASS.

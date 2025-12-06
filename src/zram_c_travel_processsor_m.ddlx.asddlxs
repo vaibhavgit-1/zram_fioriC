@@ -1,0 +1,88 @@
+@Metadata.layer:#CORE
+@Search.searchable: true
+@UI.headerInfo: {
+    typeName: 'Travel',
+    typeNamePlural: 'Travels'
+//    typeImageUrl: '',
+//    imageUrl: '',
+//    title: {
+//        type: #STANDARD,
+//        label: '',
+//        iconUrl: '',
+//        criticality: '',
+//        criticalityRepresentation: #WITHOUT_ICON,
+//        value: '',
+//        valueQualifier: '',
+//        targetElement: '',
+//        url: ''
+//    },
+//    description: {
+//        type: #STANDARD,
+//        label: '',
+//        iconUrl: '',
+//        criticality: '',
+//        criticalityRepresentation: #WITHOUT_ICON,
+//        value: '',
+//        valueQualifier: '',
+//        targetElement: '',
+//        url: ''
+//    }
+}
+annotate entity ZRAM_C_TRAVEL_PROCESSSOR_M with
+{
+  @UI.lineItem: [{ position: 10 }]
+  @Search.defaultSearchElement: true
+  @Search.fuzzinessThreshold: 0.7
+  TravelID;
+
+  @UI.lineItem: [{ position: 20 }]
+  @UI.selectionField: [{ position: 10 }]
+  @Search.defaultSearchElement: true
+  @Consumption.valueHelpDefinition: [{ entity: {
+        name: '/DMO/I_Agency',
+        element: 'AgencyID'
+    } }]
+  AgencyID;
+  // AgencyName;
+
+  @UI.lineItem: [{ position: 30 }]
+  @UI.selectionField: [{ position: 20 }]
+  @Search.defaultSearchElement: true
+  @Consumption.valueHelpDefinition: [{ entity: {
+    name: '/DMO/I_Customer',
+    element: 'CustomerID'
+  } }]
+
+  CustomerID;
+  // CustomerName;
+
+  @UI.lineItem: [{ position: 40 }]
+  BeginDate;
+
+  @UI.lineItem: [{ position: 50 }]
+  EndDate;
+
+  // BookingFee;
+
+  @UI.lineItem: [{ position: 60 }]
+  TotalPrice;
+
+  // CurrencyCode;
+  // Description;
+
+  @UI: { lineItem: [{ position: 70 }],
+  textArrangement: #TEXT_ONLY,
+  selectionField: [{ position: 30 }]
+  }
+  @Search.defaultSearchElement: true
+  @Consumption.valueHelpDefinition: [{ entity: {
+  name: '/DMO/I_Overall_Status_VH',
+  element: 'OverallStatus'
+   } }]
+  OverallStatus;
+
+  // Text;
+  // LastChangedAt;
+
+
+}
