@@ -2,7 +2,7 @@
 @EndUserText.label: 'Travel view - CDS data model'
 
 define root view entity ZRAM_I_Travel_M
-  as select from ZRAM_travel_m as Travel -- the travel table is the data source for this view
+  as select from zram_travel_m as Travel -- the travel table is the data source for this view
 
   composition [0..*] of ZRAM_I_Booking_M as _Booking
 
@@ -10,7 +10,6 @@ define root view entity ZRAM_I_Travel_M
   association [0..1] to /DMO/I_Customer  as _Customer on $projection.customer_id = _Customer.CustomerID
   association [0..1] to I_Currency       as _Currency on $projection.currency_code = _Currency.Currency
   association [1..1] to /DMO/I_Overall_Status_VH as _OverallStatus on $projection.overall_status = _OverallStatus.OverallStatus
-
 
 {
   key travel_id,

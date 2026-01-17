@@ -15,4 +15,5 @@ define service ZRAM_UI_TRAVEL_Processor_M {
   expose /DMO/I_Booking_Status_VH     as BookingStatus;
   expose I_CurrencyStdVH              as Currency;
   expose I_CountryVH                  as Country;
+  expose ZRAM_I_TRAVEL_m_ana          as travel_chart;
 }

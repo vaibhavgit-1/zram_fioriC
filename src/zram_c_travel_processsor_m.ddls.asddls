@@ -23,7 +23,7 @@ define root view entity ZRAM_C_TRAVEL_PROCESSSOR_M
       booking_fee               as BookingFee,
 
       @Semantics.amount.currencyCode: 'CurrencyCode'
-      total_price               as TotalPrice,
+       total_price               as TotalPrice,
 
       currency_code             as CurrencyCode,
       @ObjectModel.text.element: [ 'OverallStatusText' ]
